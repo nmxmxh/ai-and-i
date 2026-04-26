@@ -634,7 +634,7 @@ const DemoOutput = styled.div`
   white-space: pre-wrap;
 `;
 
-const DemoBtn = styled.button`
+const DemoBtn = styled.button<{ $loading?: boolean }>`
   width: 100%;
   margin-top: ${theme.spacing[4]};
   padding: ${theme.spacing[3]} ${theme.spacing[4]};
@@ -647,11 +647,39 @@ const DemoBtn = styled.button`
   background: ${theme.colors.ink.black};
   border: none;
   border-radius: 8px;
-  cursor: pointer;
-  transition: background 0.2s;
+  cursor: ${(p) => p.$loading ? 'wait' : 'pointer'};
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: ${theme.spacing[2]};
+  opacity: ${(p) => p.$loading ? 0.8 : 1};
 
-  &:hover {
+  &:hover:not(:disabled) {
     background: ${theme.colors.ink.deep};
+    transform: translateY(-1px);
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(0);
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+`;
+
+const DemoSpinner = styled.div`
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+
+  @keyframes spin {
+    to { transform: rotate(360deg); }
   }
 `;
 
@@ -765,25 +793,74 @@ export const Landing: React.FC = () => {
   const archInView = useInView(archRef, { once: true, margin: "-100px" });
   const cwfInView = useInView(cwfRef, { once: true, margin: "-100px" });
 
-  const [input, setInput] = useState("I believe the main threat is Company Y's pricing.\n\nHypothesis: They'll undercut us in Q3.\n\n- Competitor pricing is static\n- Customers are price-sensitive");
+  const [input, setInput] = useState("I believe the main threat is Company Y's pricing.\n\nHypothesis: They'll undercut us in Q3.\n\n- Competitor pricing is static\n- Customers are price-sensitive\n\nReflection: Need to validate these assumptions.");
   const [output, setOutput] = useState("");
+  const [isConverting, setIsConverting] = useState(false);
 
   const convert = () => {
-    const lines = input.split('\n').filter(l => l.trim());
-    let cwf = "SESSION|Market Analysis|analysis|Evaluate positioning\n";
+    setIsConverting(true);
 
-    lines.forEach(line => {
-      const lower = line.toLowerCase();
-      if (lower.startsWith('i believe')) {
-        cwf += `BASELINE|${line.replace(/^i believe /i, '')}|0.7\n`;
-      } else if (lower.includes('hypothesis')) {
-        cwf += `HYPO|${line.replace(/^hypothesis:? ?/i, '')}|0.6\n`;
-      } else if (line.startsWith('- ')) {
-        cwf += `ASMP|U|${line.slice(2)}\n`;
-      }
-    });
+    // Simulate processing delay for UX
+    setTimeout(() => {
+      const lines = input.split('\n').filter(l => l.trim());
+      let cwf = "SESSION|Market Analysis|analysis|Evaluate positioning\n";
+      let entryCount = 0;
 
-    setOutput(cwf);
+      lines.forEach(line => {
+        const trimmed = line.trim();
+        const lower = trimmed.toLowerCase();
+
+        // Baseline patterns: "I believe", "I think", "My view is", "In my opinion"
+        if (/^(i believe|i think|my view is|in my opinion|i feel that)/i.test(lower)) {
+          const content = trimmed.replace(/^(i believe|i think|my view is|in my opinion|i feel that)\s*/i, '');
+          cwf += `BASELINE|${content}|0.7\n`;
+          entryCount++;
+        }
+        // Hypothesis patterns: "Hypothesis:", "Theory:", "Prediction:"
+        else if (/^(hypothesis|theory|prediction|expectation)[\s:]/i.test(lower)) {
+          const content = trimmed.replace(/^(hypothesis|theory|prediction|expectation)[\s:]+/i, '');
+          cwf += `HYPO|${content}|0.6\n`;
+          entryCount++;
+        }
+        // Assumption patterns: bullet points, "Assuming", "Given that"
+        else if (/^[-•*]\s+/.test(trimmed)) {
+          const content = trimmed.replace(/^[-•*]\s+/, '');
+          cwf += `ASMP|U|${content}\n`;
+          entryCount++;
+        }
+        else if (/^(assuming|given that|if we assume)/i.test(lower)) {
+          const content = trimmed.replace(/^(assuming|given that|if we assume)\s*/i, '');
+          cwf += `ASMP|U|${content}\n`;
+          entryCount++;
+        }
+        // Reflection patterns: "Reflection:", "Upon reflection", "Looking back"
+        else if (/^(reflection|upon reflection|looking back|on second thought)[\s:]/i.test(lower)) {
+          const content = trimmed.replace(/^(reflection|upon reflection|looking back|on second thought)[\s:]+/i, '');
+          cwf += `REFL|${content}\n`;
+          entryCount++;
+        }
+        // Challenge patterns: "But what if", "However", "On the other hand"
+        else if (/^(but what if|however|on the other hand|alternatively)/i.test(lower)) {
+          const content = trimmed.replace(/^(but what if|however|on the other hand|alternatively)[\s,]*/i, '');
+          cwf += `CHAL|devils_advocate|${content}\n`;
+          entryCount++;
+        }
+        // Synthesis patterns: "In conclusion", "To summarize", "Overall"
+        else if (/^(in conclusion|to summarize|overall|in summary)/i.test(lower)) {
+          const content = trimmed.replace(/^(in conclusion|to summarize|overall|in summary)[\s,]*/i, '');
+          cwf += `SYNTH|${content}\n`;
+          entryCount++;
+        }
+        // Fallback: treat as general content if it's substantial
+        else if (trimmed.length > 20 && entryCount === 0) {
+          cwf += `BASELINE|${trimmed}|0.5\n`;
+          entryCount++;
+        }
+      });
+
+      setOutput(cwf);
+      setIsConverting(false);
+    }, 300);
   };
 
   return (
@@ -1102,7 +1179,9 @@ REFL|The fear may be loss aversion, not logic`}</CodePre>
                   onChange={(e) => setInput(e.target.value)}
                   placeholder="Enter your thoughts..."
                 />
-                <DemoBtn onClick={convert}>CONVERT TO CWF</DemoBtn>
+                <DemoBtn onClick={convert} disabled={isConverting} $loading={isConverting}>
+                  {isConverting ? <><DemoSpinner /> CONVERTING...</> : 'CONVERT TO CWF'}
+                </DemoBtn>
               </DemoColumn>
 
               <DemoColumn>

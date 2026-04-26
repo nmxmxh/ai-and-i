@@ -9,7 +9,7 @@ const { test, expect } = require("../../fixtures/base.fixture");
 
 test.describe("Session Timeline Visualization", () => {
   test.beforeEach(async ({ page, app }) => {
-    await page.goto("/");
+    await page.goto("/journal");
     await app.selectSession("Understanding Cognitive Biases");
   });
 
@@ -51,7 +51,7 @@ test.describe("Session Timeline Visualization", () => {
 
 test.describe("Timeline Empty State", () => {
   test("shows empty state when no entries", async ({ page, app }) => {
-    await page.goto("/");
+    await page.goto("/journal");
 
     // Select session that might be empty
     await app.selectSession("Learning Rust Memory Model");

@@ -10,7 +10,7 @@ const { test, expect } = require("../../fixtures/base.fixture");
 
 test.describe("Journal Entries @critical", () => {
   test.beforeEach(async ({ page, app }) => {
-    await page.goto("/");
+    await page.goto("/journal");
     await app.selectSession("Understanding Cognitive Biases");
   });
 
@@ -90,7 +90,7 @@ test.describe("Journal Entries @critical", () => {
 
 test.describe("Entry Content Display", () => {
   test("long content is properly wrapped", async ({ page, app }) => {
-    await page.goto("/");
+    await page.goto("/journal");
     await app.selectSession("Understanding Cognitive Biases");
 
     const aiResponse = page.locator("article").filter({ hasText: "AI Response" }).first();
@@ -103,7 +103,7 @@ test.describe("Entry Content Display", () => {
   });
 
   test("AI response has distinct styling", async ({ page, app }) => {
-    await page.goto("/");
+    await page.goto("/journal");
     await app.selectSession("Understanding Cognitive Biases");
 
     const aiResponse = page.locator("article").filter({ hasText: "AI Response" }).first();

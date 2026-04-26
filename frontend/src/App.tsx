@@ -20,6 +20,7 @@ import {
   APIError,
 } from "./api";
 import { JournalEntry } from "./components/journal";
+import { Dropdown, Input, TextArea } from "./components/ui";
 import { CSIGauge, SessionTimeline, AssumptionNetwork } from "./components/visualizations";
 import { Landing } from "./pages/Landing";
 import { Login, Register } from "./pages/Auth";
@@ -256,65 +257,7 @@ const FormGroup = styled.div`
   margin-bottom: ${theme.spacing[4]};
 `;
 
-const Label = styled.label`
-  display: block;
-  font-family: ${theme.fonts.body};
-  font-size: ${theme.fontSizes.sm};
-  font-weight: ${theme.fontWeights.medium};
-  color: ${theme.colors.ink.graphite};
-  margin-bottom: ${theme.spacing[2]};
-`;
 
-const Input = styled.input`
-  width: 100%;
-  padding: ${theme.spacing[3]};
-  background: ${theme.colors.background.primary};
-  border: 1px solid ${theme.colors.border.medium};
-  border-radius: ${theme.borderRadius.md};
-  font-family: ${theme.fonts.body};
-  font-size: ${theme.fontSizes.base};
-  color: ${theme.colors.ink.deep};
-
-  &:focus {
-    outline: none;
-    border-color: ${theme.colors.ink.graphite};
-  }
-`;
-
-const TextArea = styled.textarea`
-  width: 100%;
-  padding: ${theme.spacing[3]};
-  background: ${theme.colors.background.primary};
-  border: 1px solid ${theme.colors.border.medium};
-  border-radius: ${theme.borderRadius.md};
-  font-family: ${theme.fonts.journal};
-  font-size: ${theme.fontSizes.base};
-  color: ${theme.colors.ink.deep};
-  resize: vertical;
-  min-height: 100px;
-
-  &:focus {
-    outline: none;
-    border-color: ${theme.colors.ink.graphite};
-  }
-`;
-
-const Select = styled.select`
-  width: 100%;
-  padding: ${theme.spacing[3]};
-  background: ${theme.colors.background.primary};
-  border: 1px solid ${theme.colors.border.medium};
-  border-radius: ${theme.borderRadius.md};
-  font-family: ${theme.fonts.body};
-  font-size: ${theme.fontSizes.base};
-  color: ${theme.colors.ink.deep};
-  cursor: pointer;
-
-  &:focus {
-    outline: none;
-    border-color: ${theme.colors.ink.graphite};
-  }
-`;
 
 const ButtonGroup = styled.div`
   display: flex;
@@ -409,42 +352,10 @@ const SendButton = styled(motion.button)`
   }
 `;
 
-const EntryTypeSelect = styled.select`
-  padding: ${theme.spacing[2]} ${theme.spacing[4]};
-  padding-right: ${theme.spacing[8]};
-  background: ${theme.colors.background.elevated};
-  border: 1px solid ${theme.colors.border.medium};
-  border-radius: ${theme.borderRadius.md};
-  font-family: ${theme.fonts.mono};
-  font-size: ${theme.fontSizes.sm};
-  font-weight: ${theme.fontWeights.medium};
-  color: ${theme.colors.ink.graphite};
-  cursor: pointer;
+const EntryTypeDropdown = styled.div`
+  width: 160px;
+  flex-shrink: 0;
   align-self: flex-end;
-  appearance: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23666' d='M3 4.5l3 3 3-3'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: right ${theme.spacing[2]} center;
-  transition: border-color ${theme.transitions.base}, box-shadow ${theme.transitions.base};
-
-  &:hover {
-    border-color: ${theme.colors.ink.pencil};
-  }
-
-  &:focus {
-    outline: none;
-    border-color: ${theme.colors.ink.graphite};
-    box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.05);
-  }
-
-  option {
-    padding: ${theme.spacing[2]};
-  }
-
-  &:focus {
-    outline: none;
-    border-color: ${theme.colors.ink.graphite};
-  }
 `;
 
 const LoadingSpinner = styled.div`
@@ -894,17 +805,21 @@ const JournalPage: React.FC = () => {
             {currentSession.status === "active" && (
               <EntryInputContainer>
                 <EntryInputWrapper>
-                  <EntryTypeSelect
-                    value={entryType}
-                    onChange={(e) => setEntryType(e.target.value as typeof entryType)}
-                  >
-                    <option value="reflection">Reflection</option>
-                    <option value="baseline">Baseline</option>
-                    <option value="hypothesis">Hypothesis</option>
-                    <option value="assumption">Assumption</option>
-                    <option value="ai_prompt">Ask AI</option>
-                    <option value="synthesis">Synthesis</option>
-                  </EntryTypeSelect>
+                  <EntryTypeDropdown>
+                    <Dropdown
+                      value={entryType}
+                      onChange={(value) => setEntryType(value as typeof entryType)}
+                      size="sm"
+                      options={[
+                        { value: "reflection", label: "Reflection", description: "Reflect on your thoughts" },
+                        { value: "baseline", label: "Baseline", description: "Your initial belief" },
+                        { value: "hypothesis", label: "Hypothesis", description: "A testable prediction" },
+                        { value: "assumption", label: "Assumption", description: "An underlying assumption" },
+                        { value: "ai_prompt", label: "Ask AI", description: "Get Claude's perspective" },
+                        { value: "synthesis", label: "Synthesis", description: "Combine insights" },
+                      ]}
+                    />
+                  </EntryTypeDropdown>
                   <EntryInput
                     value={entryContent}
                     onChange={(e) => setEntryContent(e.target.value)}
@@ -979,39 +894,40 @@ const JournalPage: React.FC = () => {
               <ModalTitle>Start New Session</ModalTitle>
 
               <FormGroup>
-                <Label htmlFor="session-title">What are you exploring?</Label>
                 <Input
-                  id="session-title"
+                  label="What are you exploring?"
                   type="text"
                   value={newSessionTitle}
                   onChange={(e) => setNewSessionTitle(e.target.value)}
                   placeholder="e.g., Understanding my decision-making patterns"
+                  size="md"
                 />
               </FormGroup>
 
               <FormGroup>
-                <Label htmlFor="session-purpose">Purpose</Label>
                 <TextArea
-                  id="session-purpose"
+                  label="Purpose"
                   value={newSessionPurpose}
                   onChange={(e) => setNewSessionPurpose(e.target.value)}
                   placeholder="What do you want to achieve in this session?"
+                  hint="Describe your goals for this cognitive exploration"
+                  size="md"
                 />
               </FormGroup>
 
               <FormGroup>
-                <Label htmlFor="session-type">Session Type</Label>
-                <Select
-                  id="session-type"
+                <Dropdown
+                  label="Session Type"
                   value={newSessionType}
-                  onChange={(e) => setNewSessionType(e.target.value as Session["sessionType"])}
-                >
-                  <option value="exploration">Exploration - Open-ended inquiry</option>
-                  <option value="analysis">Analysis - Examining a specific topic</option>
-                  <option value="creation">Creation - Developing new ideas</option>
-                  <option value="review">Review - Reflecting on past decisions</option>
-                  <option value="learning">Learning - Building understanding</option>
-                </Select>
+                  onChange={(value) => setNewSessionType(value as Session["sessionType"])}
+                  options={[
+                    { value: "exploration", label: "Exploration", description: "Open-ended inquiry" },
+                    { value: "analysis", label: "Analysis", description: "Examining a specific topic" },
+                    { value: "creation", label: "Creation", description: "Developing new ideas" },
+                    { value: "review", label: "Review", description: "Reflecting on past decisions" },
+                    { value: "learning", label: "Learning", description: "Building understanding" },
+                  ]}
+                />
               </FormGroup>
 
               <ButtonGroup>
