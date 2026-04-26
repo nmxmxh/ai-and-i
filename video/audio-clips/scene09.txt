@@ -1,0 +1,3 @@
+AI and I integrates directly with Claude Desktop through the Model Context Protocol.
+
+Your journal is always in context. Claude knows your baseline, your assumptions, your growth.

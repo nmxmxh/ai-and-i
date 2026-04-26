@@ -1,0 +1,95 @@
+[SCENE 1: THE PROBLEM — 0:00-0:25]
+
+Every day, millions of us reach for AI the moment a question arises.
+
+But here's what no one talks about...
+
+When you ask before you think, you never discover what you already knew. Your intuition atrophies. Your confidence erodes. Slowly, invisibly, you become dependent... not enhanced.
+
+[pause 2s]
+
+[SCENE 2: SOLUTION INTRO — 0:25-0:35]
+
+What if there was another way?
+
+AI and I is a cognitive journal that captures YOUR thinking first... before you ever consult Claude.
+
+[SCENE 3: HERO TEXT — 0:35-0:45]
+
+Think of it as a gym for your mind.
+
+Your thoughts. Then Claude's.
+
+[pause 2s]
+
+[SCENE 4: BASELINE CAPTURE — 0:45-1:05]
+
+Every session begins with you.
+
+What do you believe? What's your hypothesis? How confident are you... really?
+
+This is your baseline. Your intellectual starting point. The ground you stand on before AI enters the conversation.
+
+[pause 2s]
+
+[SCENE 5: ASSUMPTIONS — 1:05-1:25]
+
+Every belief rests on hidden assumptions. Things we take for granted. Things we've never questioned.
+
+AI and I makes them visible.
+
+Unverified. Supported. Contradicted. Questioned. Watch your assumptions evolve as you think deeper.
+
+[pause 2s]
+
+[SCENE 6: SOCRATIC CHALLENGES — 1:25-1:50]
+
+When you're ready... request a Socratic challenge.
+
+Claude becomes your intellectual sparring partner. Not giving you answers... but asking you questions.
+
+Devil's Advocate. Blind Spot Explorer. Feynman Tutor. Logic Auditor.
+
+Challenges that push YOU to think harder... not less.
+
+[pause 3s]
+
+[SCENE 7: CSI SCORE — 1:50-2:10]
+
+The Cognitive Symbiosis Index measures something profound: your intellectual autonomy over time.
+
+Are you growing stronger with AI? Or quietly becoming dependent on it?
+
+Track your reflection streaks. Celebrate when you catch bad assumptions. Watch yourself improve.
+
+[pause 2s]
+
+[SCENE 8: CWF FORMAT — 2:10-2:30]
+
+Under the hood, AI and I uses Cognitive Wire Format. A pipe-delimited structure that's 78 percent smaller than JSON.
+
+With Brotli compression, your entire cognitive history fits in minimal context window. Efficiency without sacrifice.
+
+[pause 2s]
+
+[SCENE 9: MCP INTEGRATION — 2:30-2:45]
+
+AI and I integrates directly with Claude Desktop through the Model Context Protocol.
+
+Your journal is always in context. Claude knows your baseline, your assumptions, your growth.
+
+[pause 2s]
+
+[SCENE 10: CLOSING — 2:45-3:00]
+
+AI and I isn't a productivity tool.
+
+It's a cognitive gym.
+
+The I in AI and I never fades... but grows stronger.
+
+[pause 1s]
+
+Start thinking first.
+
+Start today.

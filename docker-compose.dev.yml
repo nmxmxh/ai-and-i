@@ -1,0 +1,88 @@
+# Development compose file - includes local PostgreSQL
+# Usage: docker compose -f docker-compose.dev.yml up
+
+services:
+  # PostgreSQL with pgvector
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: aiandi-postgres
+    environment:
+      POSTGRES_USER: ${DB_USER:-aiandi}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-aiandi_dev_2026}
+      POSTGRES_DB: ${DB_NAME:-aiandi}
+      POSTGRES_MULTIPLE_DATABASES: aiandi_test
+    ports:
+      - "${DB_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./scripts/init-test-db.sh:/docker-entrypoint-initdb.d/init-test-db.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-aiandi} -d ${DB_NAME:-aiandi}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - aiandi-dev
+
+  # Redis
+  redis:
+    image: redis:7-alpine
+    container_name: aiandi-redis-dev
+    command: redis-server --appendonly yes --requirepass "${REDIS_PASSWORD:-aiandi_redis_2026}"
+    ports:
+      - "${REDIS_PORT:-6379}:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "-a", "${REDIS_PASSWORD:-aiandi_redis_2026}", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    networks:
+      - aiandi-dev
+
+  # Migrations for main database
+  migrate:
+    image: migrate/migrate:v4.17.0
+    container_name: aiandi-migrate-dev
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - ./migrations:/migrations:ro
+    command: [
+      "-path", "/migrations",
+      "-database", "postgres://${DB_USER:-aiandi}:${DB_PASSWORD:-aiandi_dev_2026}@postgres:5432/${DB_NAME:-aiandi}?sslmode=disable",
+      "up"
+    ]
+    networks:
+      - aiandi-dev
+
+  # Migrations for test database
+  migrate-test:
+    image: migrate/migrate:v4.17.0
+    container_name: aiandi-migrate-test
+    depends_on:
+      postgres:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    volumes:
+      - ./migrations:/migrations:ro
+    command: [
+      "-path", "/migrations",
+      "-database", "postgres://${DB_USER:-aiandi}:${DB_PASSWORD:-aiandi_dev_2026}@postgres:5432/aiandi_test?sslmode=disable",
+      "up"
+    ]
+    networks:
+      - aiandi-dev
+
+networks:
+  aiandi-dev:
+    driver: bridge
+
+volumes:
+  postgres_data:
+    driver: local
+  redis_data:
+    driver: local

@@ -1,0 +1,388 @@
+# AI&I Walkthrough - Hyperframes Configuration
+# Duration: 3:00 (180 seconds)
+
+title: "AI&I: Cognitive Symbiosis Engine"
+duration: 180
+resolution: "1920x1080"
+fps: 30
+style:
+  background: "#0A0A0A"
+  primary_color: "#FAFAFA"
+  accent_color: "#7A9E7A"
+  font_heading: "JetBrains Mono"
+  font_body: "Inter"
+
+frames:
+  # ═══════════════════════════════════════════════════════════════════════════
+  # SCENE 1: THE PROBLEM (0:00 - 0:25)
+  # ═══════════════════════════════════════════════════════════════════════════
+
+  - id: "problem-hook"
+    start: 0
+    end: 8
+    type: "text-fade"
+    content:
+      title: "Every day, millions ask AI for answers."
+      subtitle: "But there's a hidden cost."
+    animation: "fade-in"
+
+  - id: "problem-visual"
+    start: 8
+    end: 20
+    type: "split-screen"
+    content:
+      left:
+        label: "BEFORE"
+        visual: "person-thinking.svg"
+        caption: "You think first"
+      right:
+        label: "AFTER"
+        visual: "person-typing.svg"
+        caption: "You ask immediately"
+    animation: "slide-in"
+
+  - id: "problem-statement"
+    start: 20
+    end: 25
+    type: "text-emphasis"
+    content:
+      main: "THE PROBLEM"
+      sub: "AI makes us intellectually lazy"
+    style:
+      color: "#B87070"
+    animation: "zoom-in"
+
+  # ═══════════════════════════════════════════════════════════════════════════
+  # SCENE 2: INTRODUCING AI&I (0:25 - 0:45)
+  # ═══════════════════════════════════════════════════════════════════════════
+
+  - id: "solution-intro"
+    start: 25
+    end: 35
+    type: "logo-reveal"
+    content:
+      logo: "ai-and-i-logo.svg"
+      tagline: "Cognitive Symbiosis Engine"
+    animation: "morph-in"
+
+  - id: "solution-hook"
+    start: 35
+    end: 45
+    type: "hero-text"
+    content:
+      main: "Your thoughts."
+      secondary: "Then Claude's."
+    style:
+      main_size: "72px"
+      secondary_color: "#666666"
+    animation: "typewriter"
+
+  # ═══════════════════════════════════════════════════════════════════════════
+  # SCENE 3: BASELINE CAPTURE (0:45 - 1:05)
+  # ═══════════════════════════════════════════════════════════════════════════
+
+  - id: "baseline-demo"
+    start: 45
+    end: 55
+    type: "ui-mockup"
+    content:
+      screen: "new-session.png"
+      highlight:
+        element: "session-title"
+        text: "Q3 Strategy Analysis"
+    animation: "screen-record"
+
+  - id: "baseline-entry"
+    start: 55
+    end: 65
+    type: "ui-mockup"
+    content:
+      screen: "baseline-entry.png"
+      typing:
+        text: "I believe our market position is strong in enterprise but weak in SMB"
+        speed: "fast"
+      slider:
+        label: "Confidence"
+        value: 75
+    animation: "typing-effect"
+
+  - id: "baseline-label"
+    start: 60
+    end: 65
+    type: "floating-label"
+    content:
+      text: "BASELINE CAPTURE"
+      subtitle: "Know where you started"
+    position: "bottom-right"
+    style:
+      background: "#7A9E7A"
+
+  # ═══════════════════════════════════════════════════════════════════════════
+  # SCENE 4: ASSUMPTION TRACKING (1:05 - 1:25)
+  # ═══════════════════════════════════════════════════════════════════════════
+
+  - id: "assumptions-list"
+    start: 65
+    end: 80
+    type: "list-reveal"
+    content:
+      items:
+        - icon: "U"
+          text: "SMB customers have different needs"
+          status: "unverified"
+          color: "#666666"
+        - icon: "S"
+          text: "Enterprise is our core strength"
+          status: "supported"
+          color: "#7A9E7A"
+        - icon: "C"
+          text: "Competitors are saturating SMB"
+          status: "contradicted"
+          color: "#B87070"
+        - icon: "Q"
+          text: "Our pricing can't support SMB"
+          status: "questioned"
+          color: "#C9A227"
+    animation: "stagger-in"
+
+  - id: "assumption-label"
+    start: 75
+    end: 85
+    type: "floating-label"
+    content:
+      text: "ASSUMPTION TRACKING"
+      subtitle: "Surface hidden beliefs"
+    position: "bottom-right"
+
+  # ═══════════════════════════════════════════════════════════════════════════
+  # SCENE 5: SOCRATIC CHALLENGES (1:25 - 1:50)
+  # ═══════════════════════════════════════════════════════════════════════════
+
+  - id: "challenge-types"
+    start: 85
+    end: 95
+    type: "grid"
+    content:
+      columns: 2
+      items:
+        - icon: "devil.svg"
+          label: "Devil's Advocate"
+        - icon: "eye.svg"
+          label: "Blind Spot Explorer"
+        - icon: "lightbulb.svg"
+          label: "Feynman Tutor"
+        - icon: "logic.svg"
+          label: "Logic Auditor"
+    animation: "grid-pop"
+
+  - id: "challenge-response"
+    start: 95
+    end: 110
+    type: "chat-bubble"
+    content:
+      sender: "Claude"
+      message: "What evidence do you have that SMB needs are fundamentally different? Could enterprise features be simplified rather than rebuilt?"
+    style:
+      background: "#1A1A1A"
+      border: "#7A9E7A"
+    animation: "message-appear"
+
+  - id: "challenge-label"
+    start: 105
+    end: 110
+    type: "floating-label"
+    content:
+      text: "SOCRATIC CHALLENGES"
+      subtitle: "Think harder, not less"
+
+  # ═══════════════════════════════════════════════════════════════════════════
+  # SCENE 6: CSI SCORE (1:50 - 2:10)
+  # ═══════════════════════════════════════════════════════════════════════════
+
+  - id: "csi-dashboard"
+    start: 110
+    end: 120
+    type: "dashboard"
+    content:
+      main_metric:
+        label: "CSI SCORE"
+        value: 72
+        max: 100
+      components:
+        - name: "Autonomy"
+          value: 78
+        - name: "Reflection"
+          value: 65
+        - name: "Challenge"
+          value: 80
+        - name: "Divergence"
+          value: 68
+    animation: "counter-up"
+
+  - id: "csi-graph"
+    start: 120
+    end: 130
+    type: "line-chart"
+    content:
+      title: "Your Growth Over Time"
+      data:
+        - week: 1
+          score: 45
+        - week: 2
+          score: 52
+        - week: 3
+          score: 58
+        - week: 4
+          score: 65
+        - week: 5
+          score: 72
+      trend: "up"
+    animation: "draw-line"
+
+  - id: "csi-label"
+    start: 125
+    end: 130
+    type: "floating-label"
+    content:
+      text: "CSI SCORE"
+      subtitle: "Measure your growth"
+
+  # ═══════════════════════════════════════════════════════════════════════════
+  # SCENE 7: CWF FORMAT (2:10 - 2:30)
+  # ═══════════════════════════════════════════════════════════════════════════
+
+  - id: "cwf-comparison"
+    start: 130
+    end: 145
+    type: "code-comparison"
+    content:
+      left:
+        label: "JSON"
+        badge: "3195 bytes"
+        badge_color: "#B87070"
+        code: |
+          {
+            "session": {
+              "title": "Strategy",
+              "type": "analysis"
+            },
+            "entries": [...]
+          }
+      right:
+        label: "CWF + Brotli"
+        badge: "684 bytes"
+        badge_color: "#7A9E7A"
+        code: |
+          SESSION|Strategy|analysis|Q3
+          BASELINE|Strong in enterprise|0.75
+          ASMP|U|SMB needs differ
+          CHAL|devils_advocate|Evidence?
+    animation: "side-by-side"
+
+  - id: "cwf-savings"
+    start: 145
+    end: 150
+    type: "metric-highlight"
+    content:
+      value: "78%"
+      label: "STORAGE SAVINGS"
+      subtitle: "Verified by 31 tests"
+    style:
+      value_color: "#7A9E7A"
+      value_size: "96px"
+    animation: "pulse"
+
+  # ═══════════════════════════════════════════════════════════════════════════
+  # SCENE 8: MCP INTEGRATION (2:30 - 2:45)
+  # ═══════════════════════════════════════════════════════════════════════════
+
+  - id: "mcp-visual"
+    start: 150
+    end: 160
+    type: "architecture-diagram"
+    content:
+      nodes:
+        - id: "journal"
+          label: "Your Journal"
+          position: "left"
+        - id: "mcp"
+          label: "MCP Server"
+          position: "center"
+        - id: "claude"
+          label: "Claude Desktop"
+          position: "right"
+          highlight: true
+      connections:
+        - from: "journal"
+          to: "mcp"
+        - from: "mcp"
+          to: "claude"
+    animation: "connect-flow"
+
+  - id: "mcp-label"
+    start: 158
+    end: 165
+    type: "floating-label"
+    content:
+      text: "MCP NATIVE"
+      subtitle: "Built for Claude"
+
+  # ═══════════════════════════════════════════════════════════════════════════
+  # SCENE 9: CLOSING (2:45 - 3:00)
+  # ═══════════════════════════════════════════════════════════════════════════
+
+  - id: "closing-quote"
+    start: 165
+    end: 175
+    type: "quote"
+    content:
+      text: "The 'I' in AI&I never fades, but grows stronger."
+    style:
+      font: "JetBrains Mono"
+      size: "32px"
+      style: "italic"
+    animation: "fade-in"
+
+  - id: "closing-cta"
+    start: 175
+    end: 180
+    type: "cta"
+    content:
+      logo: "ai-and-i-logo.svg"
+      tagline: "Your thoughts. Then Claude's."
+      url: "github.com/ovasabi/ai-and-i"
+      button: "Start thinking first"
+    animation: "final-reveal"
+
+# ═══════════════════════════════════════════════════════════════════════════
+# AUDIO
+# ═══════════════════════════════════════════════════════════════════════════
+
+audio:
+  music:
+    track: "ambient-contemplative"
+    volume: 0.3
+    fade_in: 2
+    fade_out: 3
+
+  voiceover:
+    enabled: true
+    script_file: "hyperframes-script.md"
+    voice: "professional-male"
+    pace: "conversational"
+
+# ═══════════════════════════════════════════════════════════════════════════
+# EXPORT
+# ═══════════════════════════════════════════════════════════════════════════
+
+export:
+  format: "mp4"
+  codec: "h264"
+  quality: "high"
+  outputs:
+    - name: "youtube"
+      resolution: "1920x1080"
+      fps: 30
+    - name: "social"
+      resolution: "1080x1080"
+      fps: 30

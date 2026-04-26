@@ -1,0 +1,3 @@
+Under the hood, AI and I uses Cognitive Wire Format. A pipe-delimited structure that's 78 percent smaller than JSON.
+
+With Brotli compression, your entire cognitive history fits in minimal context window. Efficiency without sacrifice.

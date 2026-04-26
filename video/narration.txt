@@ -1,0 +1,37 @@
+Every day, millions of people ask AI for answers. But there's a hidden cost.
+
+When you ask AI before thinking, you never discover what you already know. Your intellectual baseline erodes. You become dependent, not enhanced.
+
+AI and I is different. It's a cognitive journal that captures YOUR thinking first - before you consult Claude.
+
+Think of it as a gym for your mind. AI makes you sharper, not softer.
+
+Start every session by capturing your baseline - what you believe BEFORE asking AI.
+
+Record your beliefs, hypotheses, and confidence levels. This is your intellectual starting point.
+
+Every belief rests on hidden assumptions. AI and I makes them visible. Track which ones are verified, questioned, or contradicted.
+
+When you're ready, request a Socratic challenge. Claude becomes your intellectual sparring partner.
+
+Not answers. Questions. Challenges that make YOU think deeper.
+
+The Cognitive Symbiosis Index measures your intellectual autonomy over time. Are you growing stronger, or becoming dependent?
+
+Track your reflection streaks. Celebrate when you catch bad assumptions. Watch yourself improve.
+
+Under the hood, AI and I uses Cognitive Wire Format - a pipe-delimited format that's 78% smaller than JSON.
+
+With Brotli compression, your entire cognitive history fits in minimal context window.
+
+AI and I integrates directly with Claude Desktop via MCP - the Model Context Protocol.
+
+Your cognitive journal is always in context. Claude knows your baseline, your assumptions, your growth.
+
+AI and I isn't a productivity tool. It's a cognitive gym.
+
+Your thoughts. Then Claude's. Together, not dependent.
+
+The I in AI and I never fades, but grows stronger.
+
+Start thinking first. Start today.

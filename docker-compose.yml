@@ -1,0 +1,149 @@
+services:
+  # Redis Cache
+  app-redis:
+    image: redis:7-alpine
+    container_name: aiandi-redis
+    expose:
+      - "6379"
+    volumes:
+      - redis_data:/data
+    command: redis-server --appendonly yes --requirepass "${REDIS_PASSWORD}"
+    healthcheck:
+      test: ["CMD", "redis-cli", "-a", "${REDIS_PASSWORD}", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    networks:
+      - coolify
+
+  # Backend Server
+  server:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: final
+    container_name: aiandi-server
+    depends_on:
+      app-redis:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    restart: on-failure:3
+    volumes:
+      # Coolify PostgreSQL SSL CA certificate
+      - ${COOLIFY_CA_CERT_SOURCE:-/data/coolify/ssl/coolify-ca.crt}:/etc/ssl/certs/coolify-ca.crt:ro
+    environment:
+      APP_ENV: "${APP_ENV:-production}"
+      SERVER_PORT: "8080"
+      MCP_PORT: "8081"
+      DATABASE_URL: "${DATABASE_URL:-}"
+      REDIS_HOST: "app-redis"
+      REDIS_PORT: "6379"
+      REDIS_PASSWORD: "${REDIS_PASSWORD}"
+      JWT_SECRET_KEY: "${JWT_SECRET_KEY}"
+      ALLOWED_ORIGINS: "${ALLOWED_ORIGINS:-}"
+      ANTHROPIC_API_KEY: "${ANTHROPIC_API_KEY}"
+      ANTHROPIC_MODEL: "${ANTHROPIC_MODEL:-claude-sonnet-4-20250514}"
+      OPENAI_API_KEY: "${OPENAI_API_KEY:-}"
+      OPENAI_EMBEDDING_MODEL: "${OPENAI_EMBEDDING_MODEL:-text-embedding-3-small}"
+    networks:
+      - coolify
+    labels:
+      # Traefik routing labels (for Coolify production)
+      - "traefik.enable=true"
+      - "traefik.http.routers.aiandi-api.rule=PathPrefix(`/api`) || PathPrefix(`/health`) || PathPrefix(`/ready`)"
+      - "traefik.http.routers.aiandi-api.priority=10"
+      - "traefik.http.services.aiandi-api.loadbalancer.server.port=8080"
+      - "traefik.http.services.aiandi-api.loadbalancer.server.scheme=http"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q --spider http://localhost:8080/health || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  # Frontend (Nginx serving React SPA)
+  nginx:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: final-nginx
+    container_name: aiandi-nginx
+    networks:
+      - coolify
+    restart: unless-stopped
+    labels:
+      # Traefik routing labels (for Coolify production)
+      - "traefik.enable=true"
+      - "traefik.http.routers.aiandi-web.rule=PathPrefix(`/`)"
+      - "traefik.http.routers.aiandi-web.priority=1"
+      - "traefik.http.services.aiandi-web.loadbalancer.server.port=80"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q --spider http://localhost:80/ || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
+
+  # Database Migrations (golang-migrate)
+  migrate:
+    image: migrate/migrate:v4.17.0
+    container_name: aiandi-migrate
+    entrypoint: ["/bin/sh", "-c"]
+    networks:
+      - coolify
+    environment:
+      - DATABASE_URL=${DATABASE_URL:-}
+      - DB_RESET=${DB_RESET:-false}
+      - MIGRATE_MAX_RETRIES=${MIGRATE_MAX_RETRIES:-120}
+      - MIGRATE_PATH=/migrations
+    volumes:
+      - ./migrations:/migrations:ro
+      - ${COOLIFY_CA_CERT_SOURCE:-/data/coolify/ssl/coolify-ca.crt}:/etc/ssl/certs/coolify-ca.crt:ro
+    command:
+      - |
+        db_url="$${DATABASE_URL:-}"
+        if [ -z "$${db_url}" ]; then
+          if [ -z "$${DB_HOST}" ]; then
+            echo "Either DATABASE_URL or DB_HOST is required for migrations."
+            exit 1
+          fi
+          db_query="sslmode=$${DB_SSLMODE:-verify-ca}"
+          if [ -n "$${DB_SSLROOTCERT}" ]; then
+            db_query="$${db_query}&sslrootcert=$${DB_SSLROOTCERT}"
+          fi
+          db_url="postgres://$${DB_USER:-aiandi}:$${DB_PASSWORD}@$${DB_HOST}:$${DB_PORT:-5432}/$${DB_NAME:-aiandi}?$${db_query}"
+        fi
+        if [ "$${DB_RESET}" = "true" ]; then
+          echo "RESETTING DATABASE..."
+          migrate -path="$${MIGRATE_PATH:-/migrations}" -database="$$db_url" drop -f
+        fi
+        attempt=1
+        max_attempts=$${MIGRATE_MAX_RETRIES:-120}
+        while [ $$attempt -le $$max_attempts ]; do
+          output=$$(migrate -path="$${MIGRATE_PATH:-/migrations}" -database="$$db_url" up 2>&1)
+          status=$$?
+          echo "$$output"
+          if [ $$status -eq 0 ] || printf '%s' "$$output" | grep -qi 'no change'; then
+            exit 0
+          fi
+          if printf '%s' "$$output" | grep -qi 'Dirty database version'; then
+            exit $$status
+          fi
+          if [ $$attempt -eq $$max_attempts ]; then
+            echo "migration failed after $$max_attempts attempts"
+            exit $$status
+          fi
+          echo "retrying migrations... ($$attempt/$$max_attempts)"
+          attempt=$$((attempt+1))
+          sleep 0.5
+        done
+    restart: "no"
+
+networks:
+  coolify:
+    external: true
+
+volumes:
+  redis_data:
+    driver: local

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="AI&I - Cognitive Journal for Human-AI Collaboration" />
+    <title>AI&I - Symbiosis Engine</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* Critical CSS for faster initial render */
+      html, body {
+        margin: 0;
+        padding: 0;
+        background: #FAFAFA;
+      }
+      #root {
+        min-height: 100vh;
+      }
+      /* Loading state */
+      .loading-screen {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 100vh;
+        font-family: 'JetBrains Mono', monospace;
+        color: #1A1A1A;
+      }
+      .loading-screen svg {
+        animation: pulse 2s ease-in-out infinite;
+      }
+      @keyframes pulse {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.5; }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root">
+      <div class="loading-screen">
+        <svg width="48" height="48" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="14" cy="14" r="12" />
+          <path d="M14 6v8l5 3" />
+          <circle cx="14" cy="14" r="3" fill="currentColor" />
+        </svg>
+        <p style="margin-top: 16px; font-size: 14px;">Loading AI&I...</p>
+      </div>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

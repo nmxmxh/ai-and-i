@@ -1,0 +1,111 @@
+{
+  "$schema": "https://hyperframes.heygen.com/schemas/v1/project.json",
+  "version": "1.0",
+  "name": "AI&I Product Walkthrough",
+  "description": "3-minute demo of the Cognitive Symbiosis Engine",
+
+  "output": {
+    "format": "mp4",
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "duration": 180,
+    "codec": "h264",
+    "quality": "high"
+  },
+
+  "composition": "./compositions/ai-and-i-demo.html",
+
+  "audio": {
+    "music": {
+      "enabled": true,
+      "track": "ambient-tech",
+      "volume": 0.25,
+      "fadeIn": 2,
+      "fadeOut": 3
+    },
+    "voiceover": {
+      "enabled": false
+    }
+  },
+
+  "metadata": {
+    "title": "AI&I: Cognitive Symbiosis Engine",
+    "author": "OVASABI STUDIOS",
+    "copyright": "2026 OVASABI STUDIOS",
+    "tags": ["ai", "claude", "mcp", "cognitive", "journal", "hackathon"]
+  },
+
+  "scenes": [
+    {
+      "id": "problem",
+      "name": "The Problem",
+      "start": 0,
+      "end": 25,
+      "description": "Hook - AI makes us intellectually lazy"
+    },
+    {
+      "id": "solution",
+      "name": "Solution Intro",
+      "start": 25,
+      "end": 35,
+      "description": "AI&I logo and tagline"
+    },
+    {
+      "id": "hero",
+      "name": "Hero Text",
+      "start": 35,
+      "end": 45,
+      "description": "Your thoughts. Then Claude's."
+    },
+    {
+      "id": "baseline",
+      "name": "Baseline Capture",
+      "start": 45,
+      "end": 65,
+      "description": "Record beliefs before asking AI"
+    },
+    {
+      "id": "assumptions",
+      "name": "Assumption Tracking",
+      "start": 65,
+      "end": 85,
+      "description": "Surface hidden beliefs with status tracking"
+    },
+    {
+      "id": "challenges",
+      "name": "Socratic Challenges",
+      "start": 85,
+      "end": 110,
+      "description": "Four challenge types and Claude response"
+    },
+    {
+      "id": "csi",
+      "name": "CSI Score",
+      "start": 110,
+      "end": 130,
+      "description": "Cognitive Symbiosis Index dashboard"
+    },
+    {
+      "id": "cwf",
+      "name": "CWF Format",
+      "start": 130,
+      "end": 150,
+      "description": "78% storage savings with Brotli"
+    },
+    {
+      "id": "mcp",
+      "name": "MCP Integration",
+      "start": 150,
+      "end": 165,
+      "description": "Claude Desktop native integration"
+    },
+    {
+      "id": "closing",
+      "name": "Closing",
+      "start": 165,
+      "end": 180,
+      "description": "CTA and GitHub link"
+    }
+  ]
+}

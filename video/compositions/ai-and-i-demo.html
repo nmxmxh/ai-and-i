@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1920, height=1080">
+  <title>AI&I: Cognitive Symbiosis Engine</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg-dark: #0A0A0A;
+      --bg-elevated: #1A1A1A;
+      --text-primary: #FAFAFA;
+      --text-secondary: #666666;
+      --text-muted: #444444;
+      --accent-green: #7A9E7A;
+      --accent-red: #B87070;
+      --accent-gold: #C9A227;
+      --border: #333333;
+    }
+
+    body {
+      width: 1920px;
+      height: 1080px;
+      background: var(--bg-dark);
+      font-family: 'Inter', sans-serif;
+      color: var(--text-primary);
+      overflow: hidden;
+    }
+
+    .scene {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════════
+       SCENE 1: THE PROBLEM
+       ═══════════════════════════════════════════════════════════════════════════ */
+
+    #scene-problem .hook {
+      font-size: 48px;
+      font-weight: 600;
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    #scene-problem .subhook {
+      font-size: 32px;
+      color: var(--text-secondary);
+    }
+
+    #scene-problem .problem-badge {
+      margin-top: 60px;
+      padding: 16px 32px;
+      background: rgba(184, 112, 112, 0.15);
+      border: 1px solid var(--accent-red);
+      border-radius: 8px;
+    }
+
+    #scene-problem .problem-badge span {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--accent-red);
+      letter-spacing: 0.1em;
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════════
+       SCENE 2: SOLUTION INTRO
+       ═══════════════════════════════════════════════════════════════════════════ */
+
+    #scene-solution .logo {
+      width: 120px;
+      height: 120px;
+      background: var(--text-primary);
+      border-radius: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 40px;
+    }
+
+    #scene-solution .logo span {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 48px;
+      font-weight: 700;
+      color: var(--bg-dark);
+    }
+
+    #scene-solution .title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 72px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    #scene-solution .tagline {
+      font-size: 28px;
+      color: var(--accent-green);
+      letter-spacing: 0.05em;
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════════
+       SCENE 3: HERO TEXT
+       ═══════════════════════════════════════════════════════════════════════════ */
+
+    #scene-hero .main-text {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 96px;
+      font-weight: 700;
+      text-align: center;
+      line-height: 1.1;
+    }
+
+    #scene-hero .main-text .secondary {
+      color: var(--text-secondary);
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════════
+       SCENE 4: BASELINE CAPTURE
+       ═══════════════════════════════════════════════════════════════════════════ */
+
+    #scene-baseline {
+      padding: 80px;
+      align-items: flex-start;
+    }
+
+    #scene-baseline .section-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      color: var(--accent-green);
+      margin-bottom: 24px;
+    }
+
+    #scene-baseline .section-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 48px;
+      font-weight: 700;
+      margin-bottom: 48px;
+    }
+
+    #scene-baseline .entry-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+      width: 800px;
+    }
+
+    #scene-baseline .entry-type {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    #scene-baseline .entry-content {
+      font-size: 24px;
+      line-height: 1.5;
+      margin-bottom: 24px;
+    }
+
+    #scene-baseline .confidence {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    #scene-baseline .confidence-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    #scene-baseline .confidence-bar {
+      flex: 1;
+      height: 8px;
+      background: var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    #scene-baseline .confidence-fill {
+      height: 100%;
+      background: var(--accent-green);
+      width: 75%;
+    }
+
+    #scene-baseline .confidence-value {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--accent-green);
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════════
+       SCENE 5: ASSUMPTIONS
+       ═══════════════════════════════════════════════════════════════════════════ */
+
+    #scene-assumptions {
+      padding: 80px;
+      align-items: flex-start;
+    }
+
+    #scene-assumptions .assumption-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      width: 900px;
+    }
+
+    #scene-assumptions .assumption-item {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 24px;
+    }
+
+    #scene-assumptions .status-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    #scene-assumptions .status-badge.unverified {
+      background: rgba(102, 102, 102, 0.2);
+      color: var(--text-secondary);
+    }
+
+    #scene-assumptions .status-badge.supported {
+      background: rgba(122, 158, 122, 0.2);
+      color: var(--accent-green);
+    }
+
+    #scene-assumptions .status-badge.contradicted {
+      background: rgba(184, 112, 112, 0.2);
+      color: var(--accent-red);
+    }
+
+    #scene-assumptions .status-badge.questioned {
+      background: rgba(201, 162, 39, 0.2);
+      color: var(--accent-gold);
+    }
+
+    #scene-assumptions .assumption-text {
+      flex: 1;
+      font-size: 18px;
+    }
+
+    #scene-assumptions .status-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════════
+       SCENE 6: CHALLENGES
+       ═══════════════════════════════════════════════════════════════════════════ */
+
+    #scene-challenges {
+      padding: 80px;
+    }
+
+    #scene-challenges .challenge-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      margin-bottom: 48px;
+    }
+
+    #scene-challenges .challenge-type {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+      text-align: center;
+    }
+
+    #scene-challenges .challenge-icon {
+      font-size: 48px;
+      margin-bottom: 16px;
+    }
+
+    #scene-challenges .challenge-name {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    #scene-challenges .response-bubble {
+      background: var(--bg-elevated);
+      border: 2px solid var(--accent-green);
+      border-radius: 16px;
+      padding: 32px;
+      max-width: 800px;
+    }
+
+    #scene-challenges .response-header {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: var(--accent-green);
+      margin-bottom: 16px;
+    }
+
+    #scene-challenges .response-text {
+      font-size: 22px;
+      line-height: 1.6;
+      font-style: italic;
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════════
+       SCENE 7: CSI SCORE
+       ═══════════════════════════════════════════════════════════════════════════ */
+
+    #scene-csi {
+      padding: 80px;
+    }
+
+    #scene-csi .csi-main {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    #scene-csi .csi-value {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 144px;
+      font-weight: 700;
+      color: var(--accent-green);
+    }
+
+    #scene-csi .csi-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      color: var(--text-secondary);
+    }
+
+    #scene-csi .components {
+      display: flex;
+      gap: 32px;
+    }
+
+    #scene-csi .component {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px 32px;
+      text-align: center;
+    }
+
+    #scene-csi .component-value {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 36px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    #scene-csi .component-name {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: var(--text-secondary);
+      margin-top: 8px;
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════════
+       SCENE 8: CWF FORMAT
+       ═══════════════════════════════════════════════════════════════════════════ */
+
+    #scene-cwf {
+      padding: 80px;
+      align-items: flex-start;
+    }
+
+    #scene-cwf .comparison {
+      display: flex;
+      gap: 48px;
+    }
+
+    #scene-cwf .code-block {
+      border-radius: 16px;
+      overflow: hidden;
+      width: 600px;
+    }
+
+    #scene-cwf .code-block.json {
+      border: 1px solid var(--accent-red);
+    }
+
+    #scene-cwf .code-block.cwf {
+      border: 1px solid var(--accent-green);
+    }
+
+    #scene-cwf .code-header {
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    #scene-cwf .code-block.json .code-header {
+      background: rgba(184, 112, 112, 0.1);
+    }
+
+    #scene-cwf .code-block.cwf .code-header {
+      background: rgba(122, 158, 122, 0.1);
+    }
+
+    #scene-cwf .code-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+    }
+
+    #scene-cwf .size-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 4px;
+    }
+
+    #scene-cwf .code-block.json .size-badge {
+      background: rgba(184, 112, 112, 0.2);
+      color: var(--accent-red);
+    }
+
+    #scene-cwf .code-block.cwf .size-badge {
+      background: rgba(122, 158, 122, 0.2);
+      color: var(--accent-green);
+    }
+
+    #scene-cwf .code-content {
+      background: var(--bg-elevated);
+      padding: 24px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 14px;
+      line-height: 1.8;
+      color: var(--text-secondary);
+      white-space: pre;
+    }
+
+    #scene-cwf .savings-banner {
+      margin-top: 48px;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      padding: 24px 48px;
+      background: rgba(122, 158, 122, 0.1);
+      border: 1px solid var(--accent-green);
+      border-radius: 100px;
+    }
+
+    #scene-cwf .savings-value {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 48px;
+      font-weight: 700;
+      color: var(--accent-green);
+    }
+
+    #scene-cwf .savings-text {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 14px;
+      letter-spacing: 0.1em;
+      color: var(--text-secondary);
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════════
+       SCENE 9: MCP
+       ═══════════════════════════════════════════════════════════════════════════ */
+
+    #scene-mcp .architecture {
+      display: flex;
+      align-items: center;
+      gap: 48px;
+    }
+
+    #scene-mcp .node {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px 48px;
+      text-align: center;
+    }
+
+    #scene-mcp .node.highlight {
+      border-color: var(--accent-green);
+      box-shadow: 0 0 40px rgba(122, 158, 122, 0.3);
+    }
+
+    #scene-mcp .node-icon {
+      font-size: 48px;
+      margin-bottom: 16px;
+    }
+
+    #scene-mcp .node-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    #scene-mcp .connector {
+      font-size: 32px;
+      color: var(--text-muted);
+    }
+
+    #scene-mcp .mcp-badge {
+      margin-top: 48px;
+      padding: 16px 32px;
+      background: rgba(122, 158, 122, 0.15);
+      border: 1px solid var(--accent-green);
+      border-radius: 8px;
+    }
+
+    #scene-mcp .mcp-badge span {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--accent-green);
+      letter-spacing: 0.1em;
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════════
+       SCENE 10: CLOSING
+       ═══════════════════════════════════════════════════════════════════════════ */
+
+    #scene-closing .quote {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 36px;
+      font-style: italic;
+      text-align: center;
+      max-width: 900px;
+      line-height: 1.5;
+      margin-bottom: 48px;
+    }
+
+    #scene-closing .quote::before,
+    #scene-closing .quote::after {
+      content: '"';
+      color: var(--accent-green);
+    }
+
+    #scene-closing .cta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 24px;
+      font-weight: 600;
+      padding: 20px 48px;
+      background: var(--text-primary);
+      color: var(--bg-dark);
+      border-radius: 12px;
+      margin-bottom: 24px;
+    }
+
+    #scene-closing .url {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 16px;
+      color: var(--text-secondary);
+    }
+  </style>
+</head>
+<body>
+  <div id="composition" data-composition-id="ai-and-i-demo" data-width="1920" data-height="1080" style="width: 1920px; height: 1080px; position: relative; overflow: hidden;">
+  <!-- SCENE 1: THE PROBLEM (0-25s) -->
+  <div id="scene-problem" class="scene">
+    <div class="hook">Every day, millions ask AI for answers.</div>
+    <div class="subhook">But there's a hidden cost.</div>
+    <div class="problem-badge">
+      <span>THE PROBLEM: AI MAKES US INTELLECTUALLY LAZY</span>
+    </div>
+  </div>
+
+  <!-- SCENE 2: SOLUTION INTRO (25-35s) -->
+  <div id="scene-solution" class="scene">
+    <div class="logo"><span>AI</span></div>
+    <div class="title">AI&I</div>
+    <div class="tagline">Cognitive Symbiosis Engine</div>
+  </div>
+
+  <!-- SCENE 3: HERO TEXT (35-45s) -->
+  <div id="scene-hero" class="scene">
+    <div class="main-text">
+      Your thoughts.<br>
+      <span class="secondary">Then</span> Claude's.
+    </div>
+  </div>
+
+  <!-- SCENE 4: BASELINE CAPTURE (45-65s) -->
+  <div id="scene-baseline" class="scene">
+    <div class="section-label">BASELINE CAPTURE</div>
+    <div class="section-title">Know where you started</div>
+    <div class="entry-card">
+      <div class="entry-type">BASELINE BELIEF</div>
+      <div class="entry-content">
+        I believe our market position is strong in enterprise but weak in SMB segment
+      </div>
+      <div class="confidence">
+        <span class="confidence-label">Confidence</span>
+        <div class="confidence-bar">
+          <div class="confidence-fill"></div>
+        </div>
+        <span class="confidence-value">75%</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCENE 5: ASSUMPTIONS (65-85s) -->
+  <div id="scene-assumptions" class="scene">
+    <div class="section-label">ASSUMPTION TRACKING</div>
+    <div class="section-title">Surface hidden beliefs</div>
+    <div class="assumption-list">
+      <div class="assumption-item">
+        <div class="status-badge unverified">U</div>
+        <div class="assumption-text">SMB customers have fundamentally different needs</div>
+        <div class="status-label" style="color: var(--text-secondary)">Unverified</div>
+      </div>
+      <div class="assumption-item">
+        <div class="status-badge supported">S</div>
+        <div class="assumption-text">Enterprise is our core strength</div>
+        <div class="status-label" style="color: var(--accent-green)">Supported</div>
+      </div>
+      <div class="assumption-item">
+        <div class="status-badge contradicted">C</div>
+        <div class="assumption-text">Competitors are already saturating SMB</div>
+        <div class="status-label" style="color: var(--accent-red)">Contradicted</div>
+      </div>
+      <div class="assumption-item">
+        <div class="status-badge questioned">Q</div>
+        <div class="assumption-text">Our pricing can't support SMB acquisition</div>
+        <div class="status-label" style="color: var(--accent-gold)">Questioned</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCENE 6: CHALLENGES (85-110s) -->
+  <div id="scene-challenges" class="scene">
+    <div class="section-label">SOCRATIC CHALLENGES</div>
+    <div class="section-title">Think harder, not less</div>
+    <div class="challenge-grid">
+      <div class="challenge-type">
+        <div class="challenge-icon">&#128520;</div>
+        <div class="challenge-name">Devil's Advocate</div>
+      </div>
+      <div class="challenge-type">
+        <div class="challenge-icon">&#128065;</div>
+        <div class="challenge-name">Blind Spot Explorer</div>
+      </div>
+      <div class="challenge-type">
+        <div class="challenge-icon">&#128161;</div>
+        <div class="challenge-name">Feynman Tutor</div>
+      </div>
+      <div class="challenge-type">
+        <div class="challenge-icon">&#128200;</div>
+        <div class="challenge-name">Logic Auditor</div>
+      </div>
+    </div>
+    <div class="response-bubble">
+      <div class="response-header">CLAUDE'S CHALLENGE</div>
+      <div class="response-text">
+        What evidence do you have that SMB needs are fundamentally different? Could enterprise features be simplified rather than rebuilt?
+      </div>
+    </div>
+  </div>
+
+  <!-- SCENE 7: CSI SCORE (110-130s) -->
+  <div id="scene-csi" class="scene">
+    <div class="section-label">COGNITIVE SYMBIOSIS INDEX</div>
+    <div class="section-title">Measure your growth</div>
+    <div class="csi-main">
+      <div class="csi-value">72</div>
+      <div class="csi-label">CSI SCORE</div>
+    </div>
+    <div class="components">
+      <div class="component">
+        <div class="component-value">78</div>
+        <div class="component-name">AUTONOMY</div>
+      </div>
+      <div class="component">
+        <div class="component-value">65</div>
+        <div class="component-name">REFLECTION</div>
+      </div>
+      <div class="component">
+        <div class="component-value">80</div>
+        <div class="component-name">CHALLENGE</div>
+      </div>
+      <div class="component">
+        <div class="component-value">68</div>
+        <div class="component-name">DIVERGENCE</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCENE 8: CWF FORMAT (130-150s) -->
+  <div id="scene-cwf" class="scene">
+    <div class="section-label">COGNITIVE WIRE FORMAT</div>
+    <div class="section-title">78% smaller. Zero data loss.</div>
+    <div class="comparison">
+      <div class="code-block json">
+        <div class="code-header">
+          <span class="code-label">JSON</span>
+          <span class="size-badge">3195 BYTES</span>
+        </div>
+        <div class="code-content">{
+  "session": {
+    "title": "Strategy",
+    "type": "analysis"
+  },
+  "entries": [...]
+}</div>
+      </div>
+      <div class="code-block cwf">
+        <div class="code-header">
+          <span class="code-label">CWF + BROTLI</span>
+          <span class="size-badge">684 BYTES</span>
+        </div>
+        <div class="code-content">SESSION|Strategy|analysis|Q3
+BASELINE|Strong in enterprise|0.75
+ASMP|U|SMB needs differ
+CHAL|devils_advocate|Evidence?</div>
+      </div>
+    </div>
+    <div class="savings-banner">
+      <span class="savings-value">78%</span>
+      <span class="savings-text">STORAGE SAVINGS (VERIFIED BY 31 TESTS)</span>
+    </div>
+  </div>
+
+  <!-- SCENE 9: MCP (150-165s) -->
+  <div id="scene-mcp" class="scene">
+    <div class="section-label">MCP NATIVE</div>
+    <div class="section-title">Built for Claude</div>
+    <div class="architecture">
+      <div class="node">
+        <div class="node-icon">&#128221;</div>
+        <div class="node-label">Your Journal</div>
+      </div>
+      <div class="connector">&#8594;</div>
+      <div class="node">
+        <div class="node-icon">&#128268;</div>
+        <div class="node-label">MCP Server</div>
+      </div>
+      <div class="connector">&#8594;</div>
+      <div class="node highlight">
+        <div class="node-icon">&#129302;</div>
+        <div class="node-label">Claude Desktop</div>
+      </div>
+    </div>
+    <div class="mcp-badge">
+      <span>MODEL CONTEXT PROTOCOL</span>
+    </div>
+  </div>
+
+  <!-- SCENE 10: CLOSING (165-180s) -->
+  <div id="scene-closing" class="scene">
+    <div class="quote">
+      The 'I' in AI&I never fades, but grows stronger.
+    </div>
+    <div class="cta">Start thinking first</div>
+    <div class="url">github.com/ovasabi/ai-and-i</div>
+  </div>
+  </div><!-- end composition wrapper -->
+
+  <script>
+    // Hyperframes timeline configuration
+    const timeline = gsap.timeline();
+
+    // Helper function to transition scenes
+    function showScene(sceneId, duration = 0.5) {
+      return gsap.to(`#${sceneId}`, { opacity: 1, duration });
+    }
+
+    function hideScene(sceneId, duration = 0.3) {
+      return gsap.to(`#${sceneId}`, { opacity: 0, duration });
+    }
+
+    // SCENE 1: Problem (0-25s)
+    timeline.add(showScene('scene-problem'), 0);
+    timeline.from('#scene-problem .hook', { y: 30, opacity: 0, duration: 0.8 }, 0.5);
+    timeline.from('#scene-problem .subhook', { y: 20, opacity: 0, duration: 0.6 }, 1.5);
+    timeline.from('#scene-problem .problem-badge', { scale: 0.9, opacity: 0, duration: 0.5 }, 3);
+    timeline.add(hideScene('scene-problem'), 24);
+
+    // SCENE 2: Solution Intro (25-35s)
+    timeline.add(showScene('scene-solution'), 25);
+    timeline.from('#scene-solution .logo', { scale: 0.5, opacity: 0, duration: 0.6 }, 25.5);
+    timeline.from('#scene-solution .title', { y: 30, opacity: 0, duration: 0.5 }, 26.5);
+    timeline.from('#scene-solution .tagline', { y: 20, opacity: 0, duration: 0.4 }, 27.5);
+    timeline.add(hideScene('scene-solution'), 34);
+
+    // SCENE 3: Hero Text (35-45s)
+    timeline.add(showScene('scene-hero'), 35);
+    timeline.from('#scene-hero .main-text', { scale: 0.95, opacity: 0, duration: 0.8 }, 35.5);
+    timeline.add(hideScene('scene-hero'), 44);
+
+    // SCENE 4: Baseline (45-65s)
+    timeline.add(showScene('scene-baseline'), 45);
+    timeline.from('#scene-baseline .section-label', { x: -20, opacity: 0, duration: 0.4 }, 45.5);
+    timeline.from('#scene-baseline .section-title', { x: -20, opacity: 0, duration: 0.4 }, 46);
+    timeline.from('#scene-baseline .entry-card', { y: 30, opacity: 0, duration: 0.6 }, 47);
+    timeline.from('#scene-baseline .confidence-fill', { width: 0, duration: 1 }, 50);
+    timeline.add(hideScene('scene-baseline'), 64);
+
+    // SCENE 5: Assumptions (65-85s)
+    timeline.add(showScene('scene-assumptions'), 65);
+    timeline.from('#scene-assumptions .section-label', { x: -20, opacity: 0, duration: 0.4 }, 65.5);
+    timeline.from('#scene-assumptions .section-title', { x: -20, opacity: 0, duration: 0.4 }, 66);
+    timeline.from('#scene-assumptions .assumption-item', {
+      y: 20,
+      opacity: 0,
+      stagger: 0.3,
+      duration: 0.5
+    }, 67);
+    timeline.add(hideScene('scene-assumptions'), 84);
+
+    // SCENE 6: Challenges (85-110s)
+    timeline.add(showScene('scene-challenges'), 85);
+    timeline.from('#scene-challenges .section-label', { x: -20, opacity: 0, duration: 0.4 }, 85.5);
+    timeline.from('#scene-challenges .section-title', { x: -20, opacity: 0, duration: 0.4 }, 86);
+    timeline.from('#scene-challenges .challenge-type', {
+      scale: 0.9,
+      opacity: 0,
+      stagger: 0.2,
+      duration: 0.4
+    }, 87);
+    timeline.from('#scene-challenges .response-bubble', { y: 30, opacity: 0, duration: 0.6 }, 92);
+    timeline.add(hideScene('scene-challenges'), 109);
+
+    // SCENE 7: CSI Score (110-130s)
+    timeline.add(showScene('scene-csi'), 110);
+    timeline.from('#scene-csi .section-label', { y: -20, opacity: 0, duration: 0.4 }, 110.5);
+    timeline.from('#scene-csi .section-title', { y: -20, opacity: 0, duration: 0.4 }, 111);
+    timeline.from('#scene-csi .csi-value', {
+      textContent: 0,
+      duration: 2,
+      snap: { textContent: 1 }
+    }, 112);
+    timeline.from('#scene-csi .component', {
+      y: 30,
+      opacity: 0,
+      stagger: 0.2,
+      duration: 0.4
+    }, 115);
+    timeline.add(hideScene('scene-csi'), 129);
+
+    // SCENE 8: CWF (130-150s)
+    timeline.add(showScene('scene-cwf'), 130);
+    timeline.from('#scene-cwf .section-label', { x: -20, opacity: 0, duration: 0.4 }, 130.5);
+    timeline.from('#scene-cwf .section-title', { x: -20, opacity: 0, duration: 0.4 }, 131);
+    timeline.from('#scene-cwf .code-block.json', { x: -30, opacity: 0, duration: 0.5 }, 132);
+    timeline.from('#scene-cwf .code-block.cwf', { x: 30, opacity: 0, duration: 0.5 }, 133);
+    timeline.from('#scene-cwf .savings-banner', { scale: 0.9, opacity: 0, duration: 0.5 }, 137);
+    timeline.add(hideScene('scene-cwf'), 149);
+
+    // SCENE 9: MCP (150-165s)
+    timeline.add(showScene('scene-mcp'), 150);
+    timeline.from('#scene-mcp .section-label', { y: -20, opacity: 0, duration: 0.4 }, 150.5);
+    timeline.from('#scene-mcp .section-title', { y: -20, opacity: 0, duration: 0.4 }, 151);
+    timeline.from('#scene-mcp .architecture > *', {
+      x: -30,
+      opacity: 0,
+      stagger: 0.2,
+      duration: 0.4
+    }, 152);
+    timeline.from('#scene-mcp .mcp-badge', { y: 20, opacity: 0, duration: 0.4 }, 157);
+    timeline.add(hideScene('scene-mcp'), 164);
+
+    // SCENE 10: Closing (165-180s)
+    timeline.add(showScene('scene-closing'), 165);
+    timeline.from('#scene-closing .quote', { y: 30, opacity: 0, duration: 0.8 }, 165.5);
+    timeline.from('#scene-closing .cta', { y: 20, opacity: 0, duration: 0.5 }, 168);
+    timeline.from('#scene-closing .url', { y: 10, opacity: 0, duration: 0.4 }, 169);
+
+    // Hyperframes registration
+    const DURATION = 180; // 3 minutes
+    const COMPOSITION_ID = 'ai-and-i-demo';
+
+    // Register the timeline for Hyperframes (keyed by composition ID)
+    window.__timelines = window.__timelines || {};
+    window.__timelines[COMPOSITION_ID] = timeline;
+
+    // Hyperframes control interface
+    window.__hf = {
+      duration: DURATION,
+      seek: function(time) {
+        timeline.seek(time);
+      },
+      play: function() {
+        timeline.play();
+      },
+      pause: function() {
+        timeline.pause();
+      }
+    };
+
+    // Pause initially - Hyperframes controls playback
+    timeline.pause();
+  </script>
+</body>
+</html>
